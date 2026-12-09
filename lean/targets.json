@@ -24,6 +24,30 @@
           "value": "若等式成立，平凡不等式与每个顶点各选一条入弧所对应的 kefalopoda 不等式，就给出了有源点有向图的邻接向量凸包的完整线性不等式描述。"
         }
       },
+      "review": {
+        "boundary_cases": "The range begins at n = 2. The unique predecessor map is the swap, so the two nonnegative coordinates have sum at most one and both upper bounds follow.",
+        "correspondence": {
+          "conclusion": "The two subsets of the common real arc-coordinate space must be equal for every admissible n.",
+          "correspondence": "Theorem 3 gives the source condition in Definition 8. Definition 9 supplies the arc (f(i), i) for the dot product in Definition 13. These clauses correspond to the frozen real hull and finite sums.",
+          "definitions": "The comparison is between the real convex hull of source-digraph adjacency vectors and the real vectors satisfying coordinate nonnegativity, the conditional upper bounds and all kefalopoda sums.",
+          "hypotheses": "The size n is a natural number at least two. Arc indices have distinct endpoints. Coordinate upper bounds are specified for n ≥ 3 and the predecessor maps are fixed-point-free.",
+          "reviewer": "site-review-72rbegU1OSCSlHqvPZ8S0Lig034VCjFu3fR665ZPTR8",
+          "scope": "The target covers the source-digraph equality after Definition 13. The probability-polytope equality in §6 is a separate question involving the lift in Definition 14.",
+          "source_statement": "Graphical Tests of Causality, arXiv:2511.22552v1, §5, p. 24, immediately after Definition 13 and Eqs. (58)–(60). The authors state that the identity is unsolved in general."
+        },
+        "dependencies": "Sections 2, 4.2 and 5 supply the definitions and Theorem 3 supplies the bridge from causal behavior to source digraphs. The Lean target uses Mathlib convex hulls, real arithmetic, finite sets and sums.",
+        "domains": "Vertices are Fin n, and simple directed graphs are subsets of ordered loopless arcs. The common ambient space is formed by real functions on those arcs.",
+        "evidence": {
+          "audit_sha256": "23df8390d8a2c9240db048bd369581b8547ab074afda5cfcdf5ab8d3f3124bc3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b28c3892e56cb164bd25736e55a67eb16aad5ce902f700e77b10d0adf2cbf97d"
+        },
+        "nonvacuity": "The zero vector comes from the empty graph and satisfies every inequality. Every admissible size has the cyclic shift as a fixed-point-free predecessor map.",
+        "preparer": "site-publication-72d75e3159ef6c8c38c273a13e288d022bdd7d9b",
+        "reviewer": "site-review-72rbegU1OSCSlHqvPZ8S0Lig034VCjFu3fR665ZPTR8",
+        "source_sha256": "8335a7904c84742e99df1655bfd5f24d45a01716d6f27009b2fb03d95809e49d",
+        "target_digest": "fd0e676ca2590ec1ec60f761581a0f40cb4429529494ff252090fc9d6fe5d361"
+      },
       "source": {
         "authors": [
           "Ämin Baumeler",
@@ -36,7 +60,7 @@
         "revision": "72d75e3159ef6c8c38c273a13e288d022bdd7d9b",
         "sha256": "8335a7904c84742e99df1655bfd5f24d45a01716d6f27009b2fb03d95809e49d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fd0e676ca2590ec1ec60f761581a0f40cb4429529494ff252090fc9d6fe5d361"
     }
   }
