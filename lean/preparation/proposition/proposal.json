@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 2$ be a natural number and $[n]=\\{0,\\ldots,n-1\\}$.",
+      "id": "vertex-range",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Their arcs form a subset of the ordered pairs $(s,r)$ with $s\\ne r$, where $s$ is the sender and $r$ is the receiver. All polytope coordinates lie in $\\mathbb R$.",
+      "id": "ordered-loopless-arc-coordinates",
+      "lean_fragment": "abbrev SourceDigraphArc (n : ℕ) := {p : Fin n × Fin n // p.1 ≠ p.2}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A source is a vertex of in-degree zero.",
+      "id": "source-vertex",
+      "lean_fragment": "∃ i : Fin n, ∀ e ∈ A, e.1.2 ≠ i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the convex hull of the adjacency vectors of all digraphs on $[n]$ that have at least one source. The coordinate $(s,r)$ of an adjacency vector is $1$ if the arc $s\\to r$ is present and $0$ otherwise.",
+      "id": "adjacency-and-convex-hull",
+      "lean_fragment": "convexHull ℝ {x | ∃ A : Finset (SourceDigraphArc n),\n    sourceDigraphHasSource A ∧ x = (fun e => if e ∈ A then 1 else 0)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "0 &\\le x_{sr} && (s\\ne r)",
+      "id": "coordinate-nonnegativity",
+      "lean_fragment": "(∀ e, 0 ≤ x e)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "x_{sr} &\\le 1 && (n\\ge 3,\\ s\\ne r)",
+      "id": "conditional-coordinate-upper-bounds",
+      "lean_fragment": "(3 ≤ n → ∀ e, x e ≤ 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{r\\in[n]} x_{f(r),r} &\\le n-1\n  && \\bigl(f:[n]\\to[n],\\ \\forall r\\in[n]\\; f(r)\\ne r\\bigr).",
+      "id": "kefalopoda-incoming-sum",
+      "lean_fragment": "∀ (f : Fin n → Fin n) (hf : ∀ i, f i ≠ i), ∑ i, x ⟨(f i, i), hf i⟩ ≤ (n : ℝ) - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $\\widetilde Q_n^{\\mathrm{src}}=Q_n^{\\mathrm{src}}$ hold for every natural number $n\\ge 2$?",
+      "id": "uniform-polytope-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n → sourceDigraphKefalopodaPolytope n = sourceDigraphPolytope n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-72d75e3159ef6c8c38c273a13e288d022bdd7d9b",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition expresses the identity of the two real polytopes for every n ≥ 2. The fixed TrureTuring theorem supplies the complete positive proof.",
+      "credit": "Ämin Baumeler, Eleftherios-Ermis Tselentis and Stefan Wolf pose the general identity in Graphical Tests of Causality, arXiv:2511.22552v1, §5, p. 24. They report equality for 2 ≤ n ≤ 4 there.",
+      "motivation": "The equality gives an inequality description of the convex hull of all source digraphs. Each kefalopoda inequality selects one incoming arc per vertex.",
+      "statement": "A source is a vertex of in-degree zero. For each $n\\ge 2$, let $Q_n^{\\mathrm{src}}\\subseteq\\mathbb R^{n(n-1)}$ be the convex hull of the adjacency vectors of all digraphs on $[n]$ that have at least one source. The coordinate $(s,r)$ of an adjacency vector is $1$ if the arc $s\\to r$ is present and $0$ otherwise.\n\nLet $\\widetilde Q_n^{\\mathrm{src}}$ be the set of real vectors $x=(x_{sr})_{s\\ne r}$ satisfying the trivial and kefalopoda inequalities of Definition 13.\n$$\n\\begin{aligned}\n0 &\\le x_{sr} && (s\\ne r),\\\\\nx_{sr} &\\le 1 && (n\\ge 3,\\ s\\ne r),\\\\\n\\sum_{r\\in[n]} x_{f(r),r} &\\le n-1\n  && \\bigl(f:[n]\\to[n],\\ \\forall r\\in[n]\\; f(r)\\ne r\\bigr).\n\\end{aligned}\n$$\n\nDoes $\\widetilde Q_n^{\\mathrm{src}}=Q_n^{\\mathrm{src}}$ hold for every natural number $n\\ge 2$?",
+      "title": "Kefalopoda inequalities for the source-digraph polytope"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题刻画每个 n ≥ 2 时两个实多面体的相等。固定版本的 TrureTuring 定理给出了完整的正向解答。",
+      "credit": "Ämin Baumeler、Eleftherios-Ermis Tselentis 与 Stefan Wolf 在 arXiv:2511.22552v1 第 5 节第 24 页提出一般恒等式，并报告了 2 ≤ n ≤ 4 的相等结果。",
+      "motivation": "若恒等式成立，平凡不等式与每个顶点各取一条入弧所得的 kefalopoda 不等式就完整描述了有源点有向图的邻接向量凸包。",
+      "statement": "入度为零的顶点称为源点。对每个 $n\\ge 2$，令 $Q_n^{\\mathrm{src}}\\subseteq\\mathbb R^{n(n-1)}$ 为顶点集是 $[n]$ 且至少有一个源点的所有有向图的邻接向量的凸包。有弧 $s\\to r$ 时，邻接向量的 $(s,r)$ 坐标为 $1$，否则为 $0$。\n\n令 $\\widetilde Q_n^{\\mathrm{src}}$ 为满足定义 13 中下列平凡不等式与 kefalopoda 不等式的实向量 $x=(x_{sr})_{s\\ne r}$ 的集合。\n$$\n\\begin{aligned}\n0 &\\le x_{sr} && (s\\ne r),\\\\\nx_{sr} &\\le 1 && (n\\ge 3,\\ s\\ne r),\\\\\n\\sum_{r\\in[n]} x_{f(r),r} &\\le n-1\n  && \\bigl(f:[n]\\to[n],\\ \\forall r\\in[n]\\; f(r)\\ne r\\bigr).\n\\end{aligned}\n$$\n\n对每个自然数 $n\\ge 2$，是否都有 $\\widetilde Q_n^{\\mathrm{src}}=Q_n^{\\mathrm{src}}$？",
+      "title": "源点有向图多面体的 kefalopoda 不等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-080845-F8A1-BaumelerTselentisWolfSourceDigraphPolytope",
+  "review_scope": {
+    "boundary_cases": "The range begins at n = 2. The unique predecessor map is the swap, so the two nonnegative coordinates have sum at most one and both upper bounds follow.",
+    "correspondence": {
+      "conclusion": "The two subsets of the common real arc-coordinate space must be equal for every admissible n.",
+      "correspondence": "Theorem 3 gives the source condition in Definition 8. Definition 9 supplies the arc (f(i), i) for the dot product in Definition 13. These clauses correspond to the frozen real hull and finite sums.",
+      "definitions": "The comparison is between the real convex hull of source-digraph adjacency vectors and the real vectors satisfying coordinate nonnegativity, the conditional upper bounds and all kefalopoda sums.",
+      "hypotheses": "The size n is a natural number at least two. Arc indices have distinct endpoints. Coordinate upper bounds are specified for n ≥ 3 and the predecessor maps are fixed-point-free.",
+      "reviewer": "site-review-72rbegU1OSCSlHqvPZ8S0Lig034VCjFu3fR665ZPTR8",
+      "scope": "The target covers the source-digraph equality after Definition 13. The probability-polytope equality in §6 is a separate question involving the lift in Definition 14.",
+      "source_statement": "Graphical Tests of Causality, arXiv:2511.22552v1, §5, p. 24, immediately after Definition 13 and Eqs. (58)–(60). The authors state that the identity is unsolved in general."
+    },
+    "dependencies": "Sections 2, 4.2 and 5 supply the definitions and Theorem 3 supplies the bridge from causal behavior to source digraphs. The Lean target uses Mathlib convex hulls, real arithmetic, finite sets and sums.",
+    "domains": "Vertices are Fin n, and simple directed graphs are subsets of ordered loopless arcs. The common ambient space is formed by real functions on those arcs.",
+    "nonvacuity": "The zero vector comes from the empty graph and satisfies every inequality. Every admissible size has the cyclic shift as a fixed-point-free predecessor map.",
+    "preparer": "site-publication-72d75e3159ef6c8c38c273a13e288d022bdd7d9b",
+    "reviewer": "site-review-72rbegU1OSCSlHqvPZ8S0Lig034VCjFu3fR665ZPTR8",
+    "source_sha256": "8335a7904c84742e99df1655bfd5f24d45a01716d6f27009b2fb03d95809e49d",
+    "target_digest": "fd0e676ca2590ec1ec60f761581a0f40cb4429529494ff252090fc9d6fe5d361"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ämin Baumeler",
+      "Eleftherios-Ermis Tselentis",
+      "Stefan Wolf"
+    ],
+    "locator": "Section 5, p. 24, paragraph immediately after Definition 13 and Eqs. (58)–(60). “In general, this identity is unsolved.”",
+    "path": "README.md",
+    "prior_credit": "Baumeler, Tselentis, and Wolf identify the source digraphs in Theorem 3, give the valid inequality families in Theorem 4, and report equality for 2 ≤ n ≤ 4 after Definition 13.",
+    "revision": "72d75e3159ef6c8c38c273a13e288d022bdd7d9b",
+    "sha256": "8335a7904c84742e99df1655bfd5f24d45a01716d6f27009b2fb03d95809e49d"
+  },
+  "source_digest": "8335a7904c84742e99df1655bfd5f24d45a01716d6f27009b2fb03d95809e49d",
+  "sources": {
+    "README.md": {
+      "sha256": "8335a7904c84742e99df1655bfd5f24d45a01716d6f27009b2fb03d95809e49d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Ordered, loopless arcs on the vertex set `Fin n`. -/\nabbrev SourceDigraphArc (n : ℕ) := {p : Fin n × Fin n // p.1 ≠ p.2}\n\n/-- A source vertex is the receiver of no arc. -/\ndef sourceDigraphHasSource {n : ℕ} (A : Finset (SourceDigraphArc n)) : Prop :=\n  ∃ i : Fin n, ∀ e ∈ A, e.1.2 ≠ i\n\n/-- Definition 8, using the characterization by Theorem 3. -/\ndef sourceDigraphPolytope (n : ℕ) : Set (SourceDigraphArc n → ℝ) :=\n  convexHull ℝ {x | ∃ A : Finset (SourceDigraphArc n),\n    sourceDigraphHasSource A ∧ x = (fun e => if e ∈ A then 1 else 0)}\n\n/-- Definition 13, equations (58)–(60). -/\ndef sourceDigraphKefalopodaPolytope (n : ℕ) : Set (SourceDigraphArc n → ℝ) :=\n  {x | (∀ e, 0 ≤ x e) ∧ (3 ≤ n → ∀ e, x e ≤ 1) ∧\n    ∀ (f : Fin n → Fin n) (hf : ∀ i, f i ≠ i), ∑ i, x ⟨(f i, i), hf i⟩ ≤ (n : ℝ) - 1}\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n → sourceDigraphKefalopodaPolytope n = sourceDigraphPolytope n\n",
+    "state": "preparing",
+    "target_digest": "fd0e676ca2590ec1ec60f761581a0f40cb4429529494ff252090fc9d6fe5d361"
+  },
+  "target_id": "proposition"
+}

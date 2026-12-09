@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Sizes zero and one lie outside §2. The smallest included size is two, whose ambient space has two arc coordinates.",
+      "clause": "vertex-range",
+      "conclusion": "The equality is required in each admissible dimension, including arbitrary n above the cases reported in the paper.",
+      "definitions": "Fin n represents the labels 0 through n−1, the authors' vertex set [n] in §2.",
+      "dependencies": "This clause uses natural numbers, their order, and Fin indexing from Lean and Mathlib.",
+      "hypotheses": "The only outer numerical restriction is n ≥ 2. The upper coordinate inequalities have their own threshold.",
+      "nonvacuity": "For every admissible n there are n labelled vertices and every receiver has n−1 possible senders.",
+      "quantifiers": "The outer quantifier ranges over every natural number of parties n satisfying n ≥ 2.",
+      "scope_and_credit": "The lower bound is Baumeler, Tselentis and Wolf's standing convention in §2, p. 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 2 the subtype has the two distinct directed coordinates (0,1) and (1,0).",
+      "clause": "ordered-loopless-arc-coordinates",
+      "conclusion": "Both sets use the same space of real-valued functions on the arc subtype, equivalent to the paper's lexicographically ordered coordinate space.",
+      "definitions": "The subtype gives n(n−1) coordinates. The first component is the tail and the second component is the head of the directed arc.",
+      "dependencies": "Fin n provides the labels and their finite product subtype supplies the common index set used by both polytopes.",
+      "hypotheses": "Distinct endpoints exclude loops. Arc membership in a finite set implements simplicity, and opposite arcs can both occur.",
+      "nonvacuity": "For every n ≥ 2 the pair (0,1) gives an arc and real functions on the subtype include both zero and unit vectors.",
+      "quantifiers": "For a given n, coordinates range over every ordered pair of distinct vertices, and each coordinate is real.",
+      "scope_and_credit": "Section 2, p. 5 and §2.2, p. 6 supply the ordered coordinate and simple digraph conventions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the arc set is empty every vertex is a source. A graph consisting of the two opposite arcs on two vertices has no source.",
+      "clause": "source-vertex",
+      "conclusion": "The resulting predicate is the source condition on the digraphs identified by Theorem 3.",
+      "definitions": "The receiver is e.1.2, so excluding every arc with that receiver is equivalent to zero in-degree.",
+      "dependencies": "The source predicate uses membership in the finite arc set and the receiver projection of the ordered pair.",
+      "hypotheses": "The predicate tests arcs present in the graph. It allows i to send arcs and it allows several vertices to qualify.",
+      "nonvacuity": "The one-arc graph containing 0→1 has source 0 for every n ≥ 2, even though 0 has positive out-degree.",
+      "quantifiers": "There is at least one vertex i for which every arc e in the given arc set A has a receiver different from i.",
+      "scope_and_credit": "The source definition is in §2.2, p. 6. Theorem 3 and Eq. (38), p. 17, give the existential source characterization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the zero vector and the two individual arc vectors are the three generating vectors. The vector with both arcs present has no source.",
+      "clause": "adjacency-and-convex-hull",
+      "conclusion": "Theorem 3 identifies the digraphs in Definition 8 and the real convex hull of their adjacency functions is Q_n^src.",
+      "definitions": "The indicator function uses real coordinates 1 and 0 for present and absent arcs. The outer operation takes their real convex hull.",
+      "dependencies": "The paper's graph identification is Theorem 3. Lean uses Mathlib's real convexHull and finite set membership for the indicators.",
+      "hypotheses": "The graph is specified by all n labels and its arc set. Source existence is tested separately for each generating vector.",
+      "nonvacuity": "For every n ≥ 2 the empty arc set gives the zero generator and the one-arc graph gives a distinct unit generator.",
+      "quantifiers": "The generating set includes the adjacency function of each finite arc set with at least one source.",
+      "scope_and_credit": "The adjacency convention is from §2.2, p. 6, and the hull and its graph characterization are from Definition 8 and Theorem 3, p. 17.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both arc weights are constrained to be nonnegative at n = 2, where this combines with their sum bound.",
+      "clause": "coordinate-nonnegativity",
+      "conclusion": "Equation (58) is equivalent to 0 ≤ x(e) at the chosen coordinate.",
+      "definitions": "The dot product with the negative coordinate unit vector in (58) is minus the chosen real coordinate.",
+      "dependencies": "The conversion from the source half-space to Lean uses the negative unit vector and the order on real coordinates.",
+      "hypotheses": "The only restriction on e is that its endpoints differ. The lower bound is also imposed when n = 2.",
+      "nonvacuity": "The zero vector satisfies every lower bound and a negative value in any coordinate violates the corresponding inequality.",
+      "quantifiers": "Nonnegativity is imposed at every arc coordinate for every admissible n.",
+      "scope_and_credit": "This is Definition 13, Eq. (58), p. 24. Theorem 4, p. 18, includes the same lower inequalities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2, the explicit upper family is absent. Nonnegativity and x(0,1)+x(1,0) ≤ 1 imply both individual upper bounds.",
+      "clause": "conditional-coordinate-upper-bounds",
+      "conclusion": "Lean imposes the upper coordinate half-spaces exactly in the range stipulated by Eq. (59).",
+      "definitions": "The positive coordinate unit vector in (59) picks out x(e) and the real right hand side is one.",
+      "dependencies": "The n = 2 consequence uses the swap as the sole fixed-point-free function, together with (58) and (60).",
+      "hypotheses": "The implication has antecedent 3 ≤ n, with the ambient target still including n = 2.",
+      "nonvacuity": "At n = 3 each upper bound permits equality on the one-arc adjacency vector at the chosen coordinate.",
+      "quantifiers": "For each n ≥ 3, every coordinate indexed by a loopless arc is at most one.",
+      "scope_and_credit": "Definition 13, Eq. (59), p. 24, supplies the exact threshold, also used in Theorem 4, Eq. (42), p. 18.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the swap selects both directed arcs and gives the bound one. At n ≥ 3 maps with repeated values are included.",
+      "clause": "kefalopoda-incoming-sum",
+      "conclusion": "The finite sum over all receivers is precisely the left hand side of every inequality in Eq. (60).",
+      "definitions": "Definition 9 selects the arc from f(i) to i for each i. The dot product with its adjacency vector is this sum, since the receivers index distinct arcs.",
+      "dependencies": "Definition 9 and Eq. (40) supply the arc set, and Mathlib's finite sum over Fin n implements the dot product.",
+      "hypotheses": "The witness hf supplies the distinct-endpoint condition at each summand. The bound is real n minus one.",
+      "nonvacuity": "The cyclic shift is fixed-point-free for all n ≥ 2, and deleting one of its selected arcs gives a source graph saturating its bound.",
+      "quantifiers": "The target checks every self-map f for which every vertex i satisfies f(i) ≠ i. It allows several receivers to have the same sender.",
+      "scope_and_credit": "The arc orientation and the inequality come from Definition 9, p. 17, and Definition 13, Eq. (60), p. 24.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source reports equality through n = 4 in its standing range. At n = 2 the common triangle is cut out by nonnegativity and the sum bound.",
+      "clause": "uniform-polytope-equality",
+      "conclusion": "The equality requires both set inclusions. Theorem 4 supplies validity for source digraphs and the full question also asks for the reverse inclusion at every size.",
+      "definitions": "The left side is the intersection defined by (58)–(60). The right side is the real hull described by Definition 8 and Theorem 3.",
+      "dependencies": "Sections 2, 4.2 and 5 specify the proposition. The later fixed TrureTuring theorem result provides both inclusions for the frozen definitions.",
+      "hypotheses": "The size bound is the only outer premise, and the three inequality families are exactly the membership conditions on the left.",
+      "nonvacuity": "Both sides contain zero, and the all-ones vector violates the kefalopoda inequality associated with the cyclic shift in every admissible size.",
+      "quantifiers": "The single proposition requires equality for every natural n ≥ 2, without a finite upper bound.",
+      "scope_and_credit": "The three paper authors pose the uniform identity after Definition 13, p. 24. The proof of the uniform equality is recorded separately in TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b28c3892e56cb164bd25736e55a67eb16aad5ce902f700e77b10d0adf2cbf97d",
+  "repository": "lean4human/L4H-20261209-080845-F8A1-BaumelerTselentisWolfSourceDigraphPolytope",
+  "reviewer_operation": "site-review-72rbegU1OSCSlHqvPZ8S0Lig034VCjFu3fR665ZPTR8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review covers the entire equality after Definition 13 in arXiv:2511.22552v1. Section 2 fixes the range and the ordered real coordinates. Section 2.2, Theorem 3 and Definition 8 identify the generating digraphs and their adjacency hull. Definition 9 gives the orientation and indexing of the arcs in the third inequality. Equations (58), (59) and (60) match all three membership clauses, including the distinct size threshold in (59). The Lean conclusion is equality across the full admitted range and retains both inclusion directions. The separate lifted equality in §6 uses probability coordinates and Definition 14.",
+  "source_digest": "8335a7904c84742e99df1655bfd5f24d45a01716d6f27009b2fb03d95809e49d",
+  "target_id": "proposition"
+}
